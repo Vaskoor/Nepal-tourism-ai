@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-04-12
+
+- feat: per-category SLA minutes
+
 ## 2026-04-08
 
 - feat: human-handoff queue sorted by confidence
