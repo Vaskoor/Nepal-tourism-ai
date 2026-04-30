@@ -1,18 +1,14 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-## [Unreleased]
+## Unreleased — May 2026
 
 ### Added
-- Initial project setup
-- Core functionality implementation
-- Database schema and migrations
-- CI/CD pipeline configuration
+- Moderation escalation engine with Nepali and English rules
+- Human-handoff queue with confidence sorting and SLA table
+- Tests for the escalation service
+- README rewritten as a plain professional reference
 
-### Changed
-- README documentation updates
-- Dependency version updates
+## 2026-06-16
 
-### Fixed
-- Minor bug fixes and improvements
+### Added
+- Initial release: chat, RAG, itinerary, moderation, embeddings services
