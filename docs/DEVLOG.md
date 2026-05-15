@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-05-15
+
+- fix: triage keeps the highest-confidence match
+
 ## 2026-04-12
 
 - feat: per-category SLA minutes
