@@ -98,3 +98,4 @@ backups/
 *.pid
 *.seed
 *.lock
+runlocal.sh
