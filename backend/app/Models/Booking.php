@@ -1,0 +1,14 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+
+class Booking extends Model
+{
+    protected $fillable = [
+        'user_id', 'asset_id', 'check_in', 'check_out', 'guests', 'total_price',
+        'status', 'payment_method', 'payment_id', 'special_requests', 'booking_ref'
+    ];
+    protected $casts = ['check_in' => 'date', 'check_out' => 'date'];
+    public function user() { return $this->belongsTo(User::class); }
+    public function asset() { return $this->belongsTo(TourAsset::class, 'asset_id'); }
+}

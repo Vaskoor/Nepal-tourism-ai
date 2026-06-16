@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+  ai-chatbot:
+    build:
+      context: ..
+      dockerfile: docker/ai/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-deepseek}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+    depends_on:
+      - postgres
+    networks:
+      - internal
+    restart: unless-stopped
+
+  # Optional: local Ollama for testing (free)
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - internal
+    profiles:
+      - with-ollama
+
+volumes:
+  ollama_data:
+
+networks:
+  internal:
+    external: true

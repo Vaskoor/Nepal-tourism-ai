@@ -1,0 +1,18 @@
+groups:
+  - name: tourism_alerts
+    rules:
+      - alert: HighChatErrorRate
+        expr: rate(http_requests_total{status="500", endpoint="/chat"}[5m]) > 0.1
+        for: 2m
+        annotations:
+          summary: "High error rate on /chat endpoint"
+      - alert: ChromaDBLowDisk
+        expr: (node_filesystem_free_bytes{mountpoint="/app/chroma_db"} / node_filesystem_size_bytes) < 0.1
+        for: 5m
+        annotations:
+          summary: "ChromaDB disk space < 10%"
+      - alert: LLMHighLatency
+        expr: histogram_quantile(0.95, rate(llm_request_duration_seconds_bucket[5m])) > 5
+        for: 2m
+        annotations:
+          summary: "LLM API latency > 5 seconds"

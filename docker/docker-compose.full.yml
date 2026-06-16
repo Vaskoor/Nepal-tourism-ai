@@ -1,0 +1,54 @@
+version: '3.8'
+services:
+  postgres:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_DB: nepal_tourism
+      POSTGRES_USER: ai
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  ingestion:
+    build:
+      context: ../ai-services/ingestion
+      dockerfile: Dockerfile.ingestion
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./chroma_db:/app/chroma_db
+    environment:
+      - CHROMA_PERSIST_DIR=/app/chroma_db
+  chatbot:
+    build:
+      context: ../ai-services/chat
+      dockerfile: Dockerfile.chat
+    ports:
+      - "8000:8000"
+    depends_on:
+      - ingestion
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - CHROMA_PERSIST_DIR=/app/chroma_db
+    volumes:
+      - ./chroma_db:/app/chroma_db
+  laravel:
+    build: ../backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+volumes:
+  pgdata:
